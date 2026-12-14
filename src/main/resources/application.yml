@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: distributed-job-scheduler
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/scheduler}
+    username: ${SPRING_DATASOURCE_USERNAME:scheduler}
+    password: ${SPRING_DATASOURCE_PASSWORD:scheduler}
+  flyway:
+    enabled: true
+
+scheduler:
+  poll-interval-ms: 100
+  worker-enabled: true
+  worker-count: ${SCHEDULER_WORKER_COUNT:4}
+  lease-duration-ms: 10000
+  heartbeat-interval-ms: 3000
+  reaper-interval-ms: 2000
+  default-max-retries: 3
+  base-backoff-ms: 1000
+  max-backoff-ms: 60000
+  shutdown-timeout-seconds: 10

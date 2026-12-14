@@ -1,0 +1,5 @@
+ALTER TABLE jobs
+    ADD COLUMN locked_by VARCHAR(100),
+    ADD COLUMN lease_expires_at TIMESTAMPTZ,
+    ADD COLUMN fence_token BIGINT NOT NULL DEFAULT 0,
+    ADD COLUMN attempts INT NOT NULL DEFAULT 0;
